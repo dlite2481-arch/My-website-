@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vyron Streetwear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#0d0d0d;color:white}
+
+/* loader */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+letter-spacing:6px;
+z-index:9999
+}
+
+/* header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:black;
+position:sticky;
+top:0
+}
+
+nav a{
+margin-left:20px;
+color:white;
+text-decoration:none
+}
+
+.logo{
+font-size:24px;
+letter-spacing:4px;
+font-weight:700
+}
+
+/* hero */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b");
+background-size:cover
+}
+
+.hero h1{font-size:70px;letter-spacing:8px}
+
+.btn{
+margin-top:20px;
+padding:14px 40px;
+background:#c4a484;
+border:none;
+cursor:pointer
+}
+
+/* sections */
+
+.section{padding:80px 8%}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+
+.product{
+background:#1b1b1b;
+border-radius:10px;
+overflow:hidden;
+transition:.4s
+}
+
+.product:hover{transform:scale(1.05)}
+
+.product img{width:100%}
+
+.product-content{padding:20px;text-align:center}
+
+.old{color:#777;text-decoration:line-through}
+
+.stock{font-size:13px;color:#ff8b8b}
+
+select{margin-top:10px;padding:8px;width:100%}
+
+.buy{
+margin-top:10px;
+padding:10px;
+background:#c4a484;
+border:none;
+cursor:pointer
+}
+
+/* cart */
+
+.cart{
+position:fixed;
+right:-320px;
+top:0;
+width:320px;
+height:100%;
+background:#111;
+padding:20px;
+transition:.4s;
+overflow:auto
+}
+
+.cart.active{right:0}
+
+.cart h3{margin-bottom:20px}
+
+.cart-item{margin-bottom:10px}
+
+.checkout{
+margin-top:20px;
+padding:12px;
+background:#c4a484;
+border:none;
+width:100%
+}
+
+/* pod */
+
+.pod-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px
+}
+
+.preview{
+background:#222;
+padding:20px;
+text-align:center
+}
+
+.preview img{max-width:200px}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none
+}
+
+/* size popup */
+
+#sizeGuide{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#111;
+padding:30px;
+display:none
+}
+
+/* whatsapp */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:16px;
+border-radius:50%;
+text-decoration:none;
+color:white
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">VYRON</div>
+
+<header>
+
+<div class="logo">VYRON</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#custom">Custom</a>
+<a href="#about">About</a>
+<a href="#" onclick="toggleCart()">Cart</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>VYRON</h1>
+<p>Forged For The Fearless</p>
+
+<button class="btn" onclick="scrollShop()">Shop Drop</button>
+
+</section>
+
+<section class="section" id="shop">
+
+<h2>Limited Drop</h2>
+
+<p id="timer"></p>
+
+<div class="products">
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1520975922215-230f0c7e8e63">
+
+<div class="product-content">
+
+<h3>Oversized Tee</h3>
+
+<p class="stock">Only 21 pieces left</p>
+
+<p><span class="old">₹1299</span> ₹999</p>
+
+<select id="size1">
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+</select>
+
+<button class="buy" onclick="addCart('Oversized Tee','size1')">Add to Cart</button>
+
+<button class="buy" onclick="showSize()">Size Guide</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="custom">
+
+<h2>Custom Tee Studio</h2>
+
+<div class="pod-layout">
+
+<div>
+
+<input id="name" placeholder="Your Name">
+
+<input type="file" id="imageUpload">
+
+<input id="textInput" placeholder="Text on shirt">
+
+<textarea id="extra" placeholder="Extra instructions"></textarea>
+
+<button class="buy" onclick="customOrder()">Order Custom Tee</button>
+
+</div>
+
+<div class="preview">
+
+<h3>Preview</h3>
+
+<img id="previewImg">
+
+<p id="previewText"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="cart" id="cart">
+
+<h3>Your Cart</h3>
+
+<div id="cartItems"></div>
+
+<button class="checkout" onclick="checkout()">Checkout WhatsApp</button>
+
+</div>
+
+<div id="sizeGuide">
+
+<h3>Size Guide</h3>
+
+<p>S – Chest 38</p>
+<p>M – Chest 40</p>
+<p>L – Chest 42</p>
+<p>XL – Chest 44</p>
+
+<button onclick="closeSize()">Close</button>
+
+</div>
+
+<section class="section" id="about">
+
+<h2>About Vyron</h2>
+
+<p>
+Vyron is a premium streetwear label built for bold individuals.
+Every drop is limited and designed for expression.
+</p>
+
+</section>
+
+<footer style="text-align:center;padding:40px;background:black">
+© 2026 Vyron
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917050073437">WA</a>
+
+<script>
+
+/* loader */
+
+window.onload=function(){
+setTimeout(()=>{
+document.getElementById("loader").style.display="none"
+},1200)
+}
+
+/* scroll */
+
+function scrollShop(){
+document.getElementById("shop").scrollIntoView()
+}
+
+/* cart */
+
+let cart=[]
+
+function addCart(product,sizeId){
+
+let size=document.getElementById(sizeId).value
+
+cart.push(product+" - "+size)
+
+renderCart()
+
+}
+
+function renderCart(){
+
+let html=""
+
+cart.forEach(i=>{
+html+=`<div class='cart-item'>${i}</div>`
+})
+
+document.getElementById("cartItems").innerHTML=html
+
+}
+
+function toggleCart(){
+
+document.getElementById("cart").classList.toggle("active")
+
+}
+
+/* checkout */
+
+function checkout(){
+
+let items=cart.join(", ")
+
+let message=`Hello Vyron! I want to order:
+
+${items}
+
+Price per tee ₹999`
+
+window.open(`https://wa.me/917050073437?text=${encodeURIComponent(message)}`)
+
+}
+
+/* custom order */
+
+function customOrder(){
+
+let name=document.getElementById("name").value
+let text=document.getElementById("textInput").value
+let extra=document.getElementById("extra").value
+
+let message=`Custom Vyron Tee
+
+Name: ${name}
+
+Text: ${text}
+
+Extra: ${extra}
+
+Price ₹999`
+
+window.open(`https://wa.me/917050073437?text=${encodeURIComponent(message)}`)
+
+}
+
+/* preview */
+
+document.getElementById("imageUpload").onchange=function(e){
+
+let reader=new FileReader()
+
+reader.onload=function(){
+document.getElementById("previewImg").src=reader.result
+}
+
+reader.readAsDataURL(e.target.files[0])
+
+}
+
+document.getElementById("textInput").oninput=function(){
+document.getElementById("previewText").innerText=this.value
+}
+
+/* size guide */
+
+function showSize(){
+document.getElementById("sizeGuide").style.display="block"
+}
+
+function closeSize(){
+document.getElementById("sizeGuide").style.display="none"
+}
+
+/* timer */
+
+let end=new Date().getTime()+86400000
+
+setInterval(()=>{
+
+let now=new Date().getTime()
+
+let dist=end-now
+
+let h=Math.floor((dist%(1000*60*60*24))/(1000*60*60))
+let m=Math.floor((dist%(1000*60*60))/(1000*60))
+let s=Math.floor((dist%(1000*60))/1000)
+
+document.getElementById("timer").innerText=
+"Drop ends in "+h+"h "+m+"m "+s+"s"
+
+},1000)
+
+</script>
+
+</body>
+</html>
